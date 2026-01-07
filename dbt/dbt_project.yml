@@ -1,0 +1,24 @@
+name: playground_airflow_postgresql_dbt
+version: "1.0.0"
+config-version: 2
+profile: warehouse
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+analysis-paths: ["analysis"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+models:
+  playground_airflow_postgresql_dbt:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table
+
+seeds:
+  playground_airflow_postgresql_dbt:
+    +schema: raw
